@@ -1,0 +1,197 @@
+/* ==========================================================================
+   TOP SERVICE — Christmas Update  |  christmas.css
+   Все стили модуля. Все классы и @keyframes имеют префикс "christmas-".
+   Ничего за пределами этих классов не затрагивается.
+   ========================================================================== */
+
+/* Корневой слой: поверх страницы, не ловит клики, не даёт прокрутки */
+.christmas-root {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  contain: layout paint style;
+}
+
+/* ---------- Снегопад ---------- */
+.christmas-snow {
+  position: absolute;
+  inset: 0;
+}
+
+.christmas-flake {
+  position: absolute;
+  top: 0;
+  left: var(--christmas-x, 50%);
+  width: var(--christmas-size, 16px);
+  height: var(--christmas-size, 16px);
+  opacity: var(--christmas-opacity, 0.7);
+  will-change: transform;
+  transform: translate3d(0, -12vh, 0);
+  animation: christmas-fall var(--christmas-fall, 14s) linear var(--christmas-delay, 0s) infinite;
+}
+
+.christmas-flake-sway {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: url("images/photocrismas1.png") center / contain no-repeat;
+  animation: christmas-sway var(--christmas-sway-dur, 4s) ease-in-out var(--christmas-sway-delay, 0s) infinite alternate;
+}
+
+/* Запасной вариант, если картинка снежинки не загрузилась */
+.christmas-root--noflake .christmas-flake-sway {
+  background: none;
+  color: #fff;
+  font-size: var(--christmas-size, 16px);
+  line-height: 1;
+  text-align: center;
+  text-shadow: 0 0 4px rgba(150, 200, 255, 0.8);
+}
+.christmas-root--noflake .christmas-flake-sway::before { content: "\2744"; }
+
+@keyframes christmas-fall {
+  from { transform: translate3d(0, -12vh, 0); }
+  to   { transform: translate3d(0, 112vh, 0); }
+}
+@keyframes christmas-sway {
+  from { transform: translate3d(calc(var(--christmas-sway, 20px) * -1), 0, 0) rotate(-14deg); }
+  to   { transform: translate3d(var(--christmas-sway, 20px), 0, 0) rotate(14deg); }
+}
+
+/* ---------- Дед Мороз и олени ---------- */
+.christmas-santa {
+  position: absolute;
+  top: var(--christmas-santa-top, 100px);
+  left: 0;
+  width: var(--christmas-santa-w, 280px);
+  opacity: 0;
+  will-change: transform, opacity;
+  transform: translate3d(var(--christmas-santa-from, 110vw), 0, 0);
+  animation: christmas-santa-fly var(--christmas-santa-dur, 16s) linear forwards;
+}
+.christmas-santa-img {
+  display: block;
+  width: 100%;
+  height: auto;               /* сохраняем пропорции */
+  animation: christmas-santa-bob 1.6s ease-in-out infinite alternate;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+}
+
+@keyframes christmas-santa-fly {
+  0%   { opacity: 0;    transform: translate3d(var(--christmas-santa-from, 110vw), 0, 0); }
+  10%  { opacity: 0.95; }
+  90%  { opacity: 0.95; }
+  100% { opacity: 0;    transform: translate3d(var(--christmas-santa-to, -400px), 0, 0); }
+}
+@keyframes christmas-santa-bob {
+  from { transform: translateY(-6px) rotate(-1.5deg); }
+  to   { transform: translateY(6px)  rotate(1.5deg); }
+}
+
+/* ---------- Гирлянда ---------- */
+.christmas-garland {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--christmas-garland-h, 24px);
+}
+.christmas-garland-wire {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.christmas-garland-wire path {
+  fill: none;
+  stroke: rgba(10, 12, 16, 0.85);
+  stroke-width: 1.5;
+}
+
+.christmas-light {
+  position: absolute;
+  width: 8px;
+  height: 11px;
+  margin-left: -4px;
+  border-radius: 50% 50% 45% 45% / 35% 35% 65% 65%;
+  background: var(--christmas-c, #ff3b3b);
+  box-shadow: 0 0 6px 2px var(--christmas-c, #ff3b3b);
+  transform-origin: 50% 0;
+  animation: christmas-twinkle var(--christmas-tw-dur, 2.4s) ease-in-out var(--christmas-tw-delay, 0s) infinite;
+}
+.christmas-light::before {         /* цоколь лампочки */
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -3px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  background: #1c1f26;
+  border-radius: 1px;
+}
+.christmas-light--c0 { --christmas-c: #ff3b3b; }
+.christmas-light--c1 { --christmas-c: #ffd93b; }
+.christmas-light--c2 { --christmas-c: #3b9bff; }
+.christmas-light--c3 { --christmas-c: #3bff7a; }
+
+@keyframes christmas-twinkle {
+  0%, 100% { opacity: 1;    filter: brightness(1.15); }
+  50%      { opacity: 0.35; filter: brightness(0.7); }
+}
+
+/* Режим «вечеринка» (пасхалка): быстрое мерцание */
+.christmas-root--party .christmas-light { --christmas-tw-dur: 0.45s; }
+
+/* ---------- Всплывающая надпись ---------- */
+.christmas-toast {
+  position: absolute;
+  top: 78px;
+  left: 50%;
+  max-width: calc(100vw - 32px);
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: rgba(20, 24, 32, 0.88);
+  border: 1px solid rgba(255, 217, 59, 0.6);
+  color: #fff;
+  font: 700 15px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transform: translate3d(-50%, -10px, 0);
+  animation: christmas-toast 4s ease forwards;
+}
+@keyframes christmas-toast {
+  0%   { opacity: 0; transform: translate3d(-50%, -10px, 0); }
+  12%  { opacity: 1; transform: translate3d(-50%, 0, 0); }
+  85%  { opacity: 1; transform: translate3d(-50%, 0, 0); }
+  100% { opacity: 0; transform: translate3d(-50%, -10px, 0); }
+}
+
+/* ---------- Пауза (вкладка скрыта) ---------- */
+.christmas-root--paused *,
+.christmas-root--paused *::before {
+  animation-play-state: paused !important;
+}
+
+/* ---------- Мобильные ---------- */
+@media (max-width: 768px) {
+  .christmas-light { width: 7px; height: 10px; margin-left: -3.5px; }
+  .christmas-toast { top: 72px; font-size: 14px; }
+}
+
+/* ---------- prefers-reduced-motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .christmas-snow,
+  .christmas-santa { display: none !important; }
+  .christmas-light,
+  .christmas-toast { animation: none !important; }
+  .christmas-toast { opacity: 1; transform: translate3d(-50%, 0, 0); }
+}
