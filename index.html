@@ -7,7 +7,7 @@
 
 
 
-<meta name="description" content="Ремонт смартфонів та ноутбуків у Камʼянському (Каменське). Заміна екрану, акумулятора, роз'єму зарядки. iPhone, Samsung, Xiaomi, Huawei. Швидко, якісно, з гарантією 30 днів. Телефон: 066 005 2325">
+<meta name="description" content="Ремонт смартфонів та ноутбуків у Камʼянському (Каменське). Заміна екрану, акумулятора, роз'єму зарядки. iPhone, Samsung, Xiaomi, Huawei. Швидко, якісно, з гарантією 30 днів. Телефони: 066 005 2325, 093 505 2325">
 <meta name="keywords" content="ремонт телефонів Камʼянське, ремонт телефонів Каменське, ремонт смартфонів Камʼянське, заміна екрану телефону, заміна акумулятора, ремонт ноутбуків, ТОП СЕРВІС">
 <meta name="robots" content="index, follow">
 <meta name="author" content="ТОП СЕРВІС">
@@ -15,7 +15,7 @@
 <meta name="google-site-verification" content="8Q5s12ONxMXTNQdSDjm8SGmtUA2391YUZGwlfGZrmvU" />
     
 <meta property="og:title" content="ТОП СЕРВІС — Ремонт смартфонів у Камʼянському">
-<meta property="og:description" content="Швидкий ремонт смартфонів та ноутбуків. Оригінальні запчастини, гарантія 30 днів. Дзвоніть: 066 005 2325">
+<meta property="og:description" content="Швидкий ремонт смартфонів та ноутбуків. Оригінальні запчастини, гарантія 30 днів. Дзвоніть: 066 005 2325 / 093 505 2325">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:url" content="https://topservis.org/">
@@ -782,13 +782,80 @@
     font-weight: 800; text-decoration: none; border-radius: 0 0 8px 0;
   }
   .skip-link:focus { left: 0; }
+
+  /* ===== Вибір номера (Vodafone / Life) ===== */
+  :root { --vodafone: #e60000; --life: #ffd200; }
+  .op-logo {
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    width: 28px; height: 28px; border-radius: 50%; overflow: hidden;
+    vertical-align: middle; margin-right: 8px;
+  }
+  .op-logo-vodafone { background: var(--vodafone); }
+  .op-logo-life { background: var(--life); }
+  .op-logo.has-logo { background: #fff; }
+  .op-logo img { width: 78%; height: 78%; object-fit: contain; display: block; }
+  .info-phones { display: flex; flex-direction: column; gap: 6px; }
+  .phone-line { display: flex; align-items: center; color: inherit; text-decoration: none; font-family: 'Share Tech Mono', monospace; letter-spacing: 0.04em; }
+  .phone-line:hover { color: var(--yellow); }
+  .val-phones { display: flex; flex-direction: column; gap: 10px; }
+  .val-phones .phone-line span { display: flex; flex-direction: column; line-height: 1.2; }
+  .val-phones .phone-line small { font-family: 'Exo 2', sans-serif; font-size: 0.68rem; color: var(--text-dim); letter-spacing: 0.06em; text-transform: uppercase; }
+  .val-phones .op-logo { width: 34px; height: 34px; margin-right: 12px; }
+
+  .big-cta-vodafone {
+    background: linear-gradient(135deg,#7a0000,#c40000);
+    border: 2px solid rgba(230,0,0,0.5); box-shadow: 0 0 30px rgba(230,0,0,0.25);
+  }
+  .big-cta-vodafone:hover { border-color: var(--vodafone); box-shadow: 0 0 50px rgba(230,0,0,0.45); }
+  .big-cta-life {
+    background: linear-gradient(135deg,#5c4a00,#a88a00);
+    border: 2px solid rgba(255,210,0,0.5); box-shadow: 0 0 30px rgba(255,210,0,0.2);
+  }
+  .big-cta-life:hover { border-color: var(--life); box-shadow: 0 0 50px rgba(255,210,0,0.4); }
+  .big-cta-icon-op { background: rgba(255,255,255,0.12); }
+  .big-cta-icon-op .op-logo { width: 38px; height: 38px; margin: 0; }
+
+  .phone-picker {
+    position: fixed; inset: 0; z-index: 400;
+    background: rgba(5,8,14,0.78); backdrop-filter: blur(6px);
+    display: flex; align-items: center; justify-content: center; padding: 16px;
+  }
+  .phone-picker[hidden] { display: none; }
+  .phone-picker-box {
+    position: relative; width: 100%; max-width: 380px;
+    background: var(--gray); border: 1px solid rgba(37,96,232,0.4);
+    border-radius: 18px; padding: 26px 20px 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    animation: popupSlideIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .phone-picker-close {
+    position: absolute; top: 10px; right: 10px; width: 36px; height: 36px;
+    border-radius: 50%; border: none; cursor: pointer;
+    background: rgba(255,255,255,0.08); color: var(--white); font-size: 1rem;
+  }
+  .phone-picker-close:hover { background: rgba(255,255,255,0.2); }
+  .phone-picker-title { font-size: 1.3rem; font-weight: 900; color: var(--yellow); margin-bottom: 6px; }
+  .phone-picker-sub { font-size: 0.85rem; color: var(--text-dim); margin-bottom: 18px; }
+  .phone-opt {
+    display: flex; align-items: center; gap: 14px; margin-top: 10px;
+    padding: 14px 16px; border-radius: 12px; text-decoration: none;
+    min-height: 64px; transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .phone-opt:hover { transform: translateY(-2px); }
+  .phone-opt .op-logo { width: 42px; height: 42px; margin: 0; }
+  .phone-opt-text { display: flex; flex-direction: column; line-height: 1.2; }
+  .phone-opt-op { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.85; }
+  .phone-opt-num { font-family: 'Share Tech Mono', monospace; font-size: 1.35rem; font-weight: 700; letter-spacing: 0.04em; }
+  .phone-opt-vodafone { background: linear-gradient(135deg,#a80000,var(--vodafone)); color: #fff; box-shadow: 0 0 22px rgba(230,0,0,0.35); }
+  .phone-opt-life { background: linear-gradient(135deg,#e6b800,var(--life)); color: var(--gray-dark); box-shadow: 0 0 22px rgba(255,210,0,0.3); }
+  .phone-opt-life .op-logo-life:not(.has-logo) { background: rgba(26,29,35,0.85); }
 </style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "ElectronicsStore",
   "name": "ТОП СЕРВІС",
-  "telephone": "+380660052325",
+  "telephone": ["+380660052325", "+380935052325"],
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "вул. Медична 1/11",
@@ -832,8 +899,24 @@
   <div class="cta-popup-title">💡 Потрібна допомога?</div>
   <div class="cta-popup-sub">Залиште заявку або зателефонуйте — відповімо протягом 30 хвилин!</div>
   <div class="cta-popup-buttons">
-    <a href="tel:0660052325" class="cta-popup-btn cta-popup-btn-call">📞 Зателефонувати</a>
+    <a href="tel:+380660052325" data-call-picker class="cta-popup-btn cta-popup-btn-call">📞 Зателефонувати</a>
     <a href="#order" class="cta-popup-btn cta-popup-btn-form" onclick="closeCtaPopup()">📋 Залишити заявку</a>
+  </div>
+</div>
+
+<div class="phone-picker" id="phonePicker" role="dialog" aria-modal="true" aria-labelledby="phonePickerTitle" hidden>
+  <div class="phone-picker-box">
+    <button type="button" class="phone-picker-close" data-picker-close aria-label="Закрити">✕</button>
+    <div class="phone-picker-title" id="phonePickerTitle">📞 Оберіть номер</div>
+    <div class="phone-picker-sub">Зателефонуйте на зручний для вас номер</div>
+    <a href="tel:+380660052325" class="phone-opt phone-opt-vodafone">
+      <span class="op-logo op-logo-vodafone"><img src="/img/operators/vodafone.png" alt="Vodafone" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span>
+      <span class="phone-opt-text"><span class="phone-opt-op">Vodafone</span><span class="phone-opt-num">066 005 2325</span></span>
+    </a>
+    <a href="tel:+380935052325" class="phone-opt phone-opt-life">
+      <span class="op-logo op-logo-life"><img src="/img/operators/life.png" alt="Life" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span>
+      <span class="phone-opt-text"><span class="phone-opt-op">Life</span><span class="phone-opt-num">093 505 2325</span></span>
+    </a>
   </div>
 </div>
 
@@ -854,7 +937,7 @@
       <li><a href="#order">Замовити</a></li>
       <li><a href="#contact">Контакти</a></li>
     </ul>
-    <a href="tel:0660052325" class="nav-phone" style="display:none" id="navPhone">📞 066 005 2325</a>
+    <a href="tel:+380660052325" data-call-picker class="nav-phone" style="display:none" id="navPhone">📞 Зателефонувати</a>
     <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Меню" aria-expanded="false" aria-controls="mobileMenu">
       <span></span><span></span><span></span>
     </button>
@@ -869,14 +952,14 @@
   <a href="https://www.instagram.com/top_service_dndz?igsh=aWJwcHBuMmZvMjE0" target="_blank" rel="noopener noreferrer" onclick="closeMenu()">Відгуки</a>
   <a href="#order" onclick="closeMenu()">Замовити ремонт</a>
   <a href="#contact" onclick="closeMenu()">Контакти</a>
-  <a href="tel:0660052325" class="m-phone" onclick="closeMenu()">066 005 2325</a>
+  <a href="tel:+380660052325" data-call-picker class="m-phone" onclick="closeMenu()">Зателефонувати</a>
 </nav>
 </header>
 
 <button class="scroll-top" id="scrollTopBtn" onclick="scrollToTop()" aria-label="Нагору">↑</button>
 
 <div class="sticky-cta" id="stickyCta">
-  <a href="tel:0660052325" class="sticky-cta-btn sticky-cta-phone">📞 Call</a>
+  <a href="tel:+380660052325" data-call-picker class="sticky-cta-btn sticky-cta-phone">📞 Call</a>
   <button class="sticky-cta-btn sticky-cta-tg" onclick="openTelegram()">
     <svg viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248-1.97 9.289c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L8.32 14.26l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.836.326z"/></svg>
     TG
@@ -900,7 +983,7 @@
           Ремонт будь-якого бренду в день звернення.
         </p>
         <div class="hero-cta">
-          <a href="tel:0660052325" class="btn-primary">📞 Зателефонувати</a>
+          <a href="tel:+380660052325" data-call-picker class="btn-primary">📞 Зателефонувати</a>
           <button class="btn-telegram" onclick="openTelegram()">
             <svg viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248-1.97 9.289c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L8.32 14.26l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.836.326z"/></svg>
             Telegram
@@ -938,8 +1021,8 @@
       <div class="info-card reveal">
         <div class="info-icon">📞</div>
         <div class="info-content">
-          <div class="info-label">Телефон</div>
-          <div class="info-value"><a href="tel:0660052325">066 005 2325</a></div>
+          <div class="info-label">Телефони</div>
+          <div class="info-value info-phones"><a href="tel:+380660052325" class="phone-line"><span class="op-logo op-logo-vodafone"><img src="/img/operators/vodafone.png" alt="Vodafone" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span>066 005 2325</a><a href="tel:+380935052325" class="phone-line"><span class="op-logo op-logo-life"><img src="/img/operators/life.png" alt="Life" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span>093 505 2325</a></div>
         </div>
       </div>
       <div class="info-card reveal">
@@ -1055,7 +1138,7 @@
       </div>
     </div>
     <div class="price-note">
-      <span>※</span> Точна ціна після діагностики. Ціни орієнтовні. Телефонуйте: 066 005 2325
+      <span>※</span> Точна ціна після діагностики. Ціни орієнтовні. Телефонуйте: <a href="tel:+380660052325" style="color:inherit">066 005 2325</a> · <a href="tel:+380935052325" style="color:inherit">093 505 2325</a>
     </div>
   </div>
 </section>
@@ -1156,7 +1239,7 @@
             Дякуємо, <strong id="successName"></strong>!<br>
             Ми зателефонуємо вам на <strong id="successPhone"></strong><br>
             протягом 30 хвилин у робочий час.<br><br>
-            Контакт: <a href="tel:0660052325" style="color:var(--yellow)">066 005 2325</a>
+            Контакт: <a href="tel:+380660052325" style="color:var(--yellow)">066 005 2325</a> · <a href="tel:+380935052325" style="color:var(--yellow)">093 505 2325</a>
           </div>
         </div>
       </div>
@@ -1173,8 +1256,11 @@
         <div class="contact-row">
           <div class="contact-row-icon">📞</div>
           <div class="contact-row-text">
-            <div class="lbl">Телефон</div>
-            <div class="val"><a href="tel:0660052325">066 005 2325</a></div>
+            <div class="lbl">Телефони</div>
+            <div class="val val-phones">
+              <a href="tel:+380660052325" class="phone-line"><span class="op-logo op-logo-vodafone"><img src="/img/operators/vodafone.png" alt="Vodafone" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span><span>066 005 2325<small>Vodafone</small></span></a>
+              <a href="tel:+380935052325" class="phone-line"><span class="op-logo op-logo-life"><img src="/img/operators/life.png" alt="Life" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span><span>093 505 2325<small>Life</small></span></a>
+            </div>
           </div>
         </div>
         <div class="contact-row">
@@ -1194,11 +1280,18 @@
       </div>
 
       <div class="contact-cta-block reveal">
-        <a href="tel:0660052325" class="big-cta-btn big-cta-phone">
-          <div class="big-cta-icon big-cta-icon-phone">📞</div>
+        <a href="tel:+380660052325" class="big-cta-btn big-cta-vodafone">
+          <div class="big-cta-icon big-cta-icon-op"><span class="op-logo op-logo-vodafone"><img src="/img/operators/vodafone.png" alt="Vodafone" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span></div>
           <div class="big-cta-text">
-            <div class="sub">Зателефонувати</div>
-            <div class="main yellow">066 005 2325</div>
+            <div class="sub">Зателефонувати · Vodafone</div>
+            <div class="main">066 005 2325</div>
+          </div>
+        </a>
+        <a href="tel:+380935052325" class="big-cta-btn big-cta-life">
+          <div class="big-cta-icon big-cta-icon-op"><span class="op-logo op-logo-life"><img src="/img/operators/life.png" alt="Life" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span></div>
+          <div class="big-cta-text">
+            <div class="sub">Зателефонувати · Life</div>
+            <div class="main">093 505 2325</div>
           </div>
         </a>
         
@@ -1393,7 +1486,7 @@ async function submitForm() {
     formLoading.classList.remove('show');
     formInner.style.display = 'block';
     submitBtn.disabled = false;
-    alert('❌ Помилка. Спробуйте ще раз або телефонуйте: 066 005 2325');
+    alert('❌ Помилка. Спробуйте ще раз або телефонуйте: 066 005 2325 або 093 505 2325');
   }
 }
 
@@ -1401,6 +1494,43 @@ function escapeHtml(text) {
   const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
   return text.replace(/[&<>"']/g, m => map[m]);
 }
+
+(function() {
+  const picker = document.getElementById('phonePicker');
+  if (!picker) return;
+  let lastFocus = null;
+
+  function openPicker() {
+    lastFocus = document.activeElement;
+    picker.hidden = false;
+    document.body.style.overflow = 'hidden';
+    const first = picker.querySelector('.phone-opt');
+    if (first) first.focus();
+  }
+  function closePicker() {
+    picker.hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  document.querySelectorAll('[data-call-picker]').forEach(el => {
+    el.addEventListener('click', e => {
+      e.preventDefault();
+      if (el.closest('#ctaPopup')) {
+        const popup = document.getElementById('ctaPopup');
+        if (popup) popup.classList.remove('show');
+      }
+      openPicker();
+    });
+  });
+  picker.addEventListener('click', e => {
+    if (e.target === picker || e.target.closest('[data-picker-close]')) closePicker();
+    else if (e.target.closest('.phone-opt')) setTimeout(closePicker, 300);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !picker.hidden) closePicker();
+  });
+})();
 </script>
 <script src="/christmas/christmas.js" defer></script>
 </body>
