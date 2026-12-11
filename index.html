@@ -1422,7 +1422,37 @@ function toggleFaq(el) {
   if (!isOpen) item.classList.add('open');
 }
 
+const LEAD_COOLDOWN_KEY = 'topservis:lastAcceptedLeadAt';
+const LEAD_COOLDOWN_MS = 60 * 60 * 1000;
+
+function getLeadCooldownRemaining() {
+  try {
+    const acceptedAt = Number(localStorage.getItem(LEAD_COOLDOWN_KEY));
+    if (!Number.isFinite(acceptedAt) || acceptedAt <= 0) return 0;
+    const remaining = acceptedAt + LEAD_COOLDOWN_MS - Date.now();
+    if (remaining <= 0) localStorage.removeItem(LEAD_COOLDOWN_KEY);
+    return Math.max(0, remaining);
+  } catch (_) {
+    return 0;
+  }
+}
+
+function saveLeadCooldown() {
+  try {
+    localStorage.setItem(LEAD_COOLDOWN_KEY, String(Date.now()));
+  } catch (_) {
+    // If browser storage is unavailable, let the form continue to work.
+  }
+}
+
 async function submitForm() {
+  const cooldownRemaining = getLeadCooldownRemaining();
+  if (cooldownRemaining > 0) {
+    const minutes = Math.ceil(cooldownRemaining / 60000);
+    alert(`Ви вже надсилали заявку. Спробуйте ще раз приблизно через ${minutes} хв.`);
+    return;
+  }
+
   const name = document.getElementById('fname').value.trim();
   const phone = document.getElementById('fphone').value.trim();
   const device = document.getElementById('fdevice').value;
@@ -1462,6 +1492,7 @@ async function submitForm() {
     const result = await response.json().catch(() => ({ ok: false }));
 
     if (response.ok && result.ok) {
+      saveLeadCooldown();
       formLoading.classList.remove('show');
       document.getElementById('successName').textContent = name;
       document.getElementById('successPhone').textContent = phone;
